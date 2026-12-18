@@ -12,8 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.168",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "astro-icon": "^1.2.0",
     "tailwindcss": "^4.3.5"
   }
 }

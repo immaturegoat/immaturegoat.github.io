@@ -2,6 +2,7 @@
 import bad_hero from '../assets/hero.webp';
 import {getImage} from 'astro:assets';
 import "../styles/global.css";
+import {Icon} from 'astro-icon/components';
 
 const hero = await getImage({src: bad_hero, format: 'webp'});
 const hero_url = `url(${hero.src})`
@@ -22,18 +23,18 @@ const hero_url = `url(${hero.src})`
 		<title>immaturegoat.github.io</title>
 
 		<style define:vars={{hero_url}}>
-			html {	
-				background-image: var(--hero_url);
-				background-size: cover;
-				background-position: center;
-				min-height: 100vh;
-			}
-
-			.source-code-pro-heavy {
+			.source-code-pro-normal {
 				font-family: "Source Code Pro", monospace;
 				font-optical-sizing: auto;
 				font-weight: normal;
 				font-style: normal;
+			}
+
+			#hero {
+				background-image: var(--hero_url);
+				background-size: cover;
+				background-position: center;
+				min-height: 100vh;
 			}
 
 			#hero-overlay {
@@ -50,16 +51,30 @@ const hero_url = `url(${hero.src})`
 				z-index: 1000;
 				position: relative;
 			}
+
+			#scroll-down {
+				z-index: 1000;
+				position: relative;
+			}
 		</style>
 	</head>
 	<body>
-		<section id="hero">
+		<section id="hero" class="grid-rows-6 grid h-screen">
 			<div id="hero-overlay"></div>
 
-			<div id="greeting" class="flex">
+			<div id="greeting" class="flex justify-center gap-4 items-center row-start-2">
 				<img src="https://avatars.githubusercontent.com/u/63555728?v=4" class="rounded-full w-24 h-24 object-cover">
-				<h1 class="source-code-pro-heavy text-white text-2xl">Hi! <br> I'm immaturegoat/augusta</h1>
+				<h1 class="source-code-pro-normal text-white text-2xl">Hi! <br> I'm immaturegoat/augusta!</h1>
 			</div>
+
+			<div id="scroll-down" class="flex flex-col justify-center gap-4 items-center row-start-5">
+				<p class="source-code-pro-normal text-white">Scroll Down</p>
+				<Icon name="lucide:chevrons-down" class="text-white" size={24}/>
+			</div>
+		</section>
+
+		<section id="about-me">
+
 		</section>
 	</body>
 </html>

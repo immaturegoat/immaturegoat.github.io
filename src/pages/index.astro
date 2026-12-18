@@ -1,0 +1,65 @@
+---
+import bad_hero from '../assets/hero.webp';
+import {getImage} from 'astro:assets';
+import "../styles/global.css";
+
+const hero = await getImage({src: bad_hero, format: 'webp'});
+const hero_url = `url(${hero.src})`
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+		<title>immaturegoat.github.io</title>
+
+		<style define:vars={{hero_url}}>
+			html {	
+				background-image: var(--hero_url);
+				background-size: cover;
+				background-position: center;
+				min-height: 100vh;
+			}
+
+			.source-code-pro-heavy {
+				font-family: "Source Code Pro", monospace;
+				font-optical-sizing: auto;
+				font-weight: normal;
+				font-style: normal;
+			}
+
+			#hero-overlay {
+				min-width: 100vw;
+				min-height: 100vh;
+				background-color: rgba(0, 0, 0, 0.5);
+				top: 0;
+				left: 0;
+				position: absolute;
+				z-index: 0;
+			}
+
+			#greeting {
+				z-index: 1000;
+				position: relative;
+			}
+		</style>
+	</head>
+	<body>
+		<section id="hero">
+			<div id="hero-overlay"></div>
+
+			<div id="greeting" class="flex">
+				<img src="https://avatars.githubusercontent.com/u/63555728?v=4" class="rounded-full w-24 h-24 object-cover">
+				<h1 class="source-code-pro-heavy text-white text-2xl">Hi! <br> I'm immaturegoat/augusta</h1>
+			</div>
+		</section>
+	</body>
+</html>

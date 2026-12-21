@@ -1,8 +1,12 @@
 ---
 import bad_hero from '../assets/hero.webp';
-import {getImage} from 'astro:assets';
+import {getImage, Image} from 'astro:assets';
 import "../styles/global.css";
 import {Icon} from 'astro-icon/components';
+import bocchi_banner from '../assets/bocchi.png';
+import kita_banner from '../assets/kita.png';
+import nijika_banner from '../assets/nijika.png';
+import ryo_banner from '../assets/ryo.png';
 
 const hero = await getImage({src: bad_hero, format: 'webp'});
 const hero_url = `url(${hero.src})`
@@ -23,10 +27,21 @@ const hero_url = `url(${hero.src})`
 		<title>immaturegoat.github.io</title>
 
 		<style define:vars={{hero_url}}>
+			:root {
+				--bg-color: #101116;
+			}
+
 			.source-code-pro-normal {
 				font-family: "Source Code Pro", monospace;
 				font-optical-sizing: auto;
 				font-weight: normal;
+				font-style: normal;
+			}
+
+			.source-code-pro-heavy {
+				font-family: "Source Code Pro", monospace;
+				font-optical-sizing: auto;
+				font-weight: 650;
 				font-style: normal;
 			}
 
@@ -38,13 +53,11 @@ const hero_url = `url(${hero.src})`
 			}
 
 			#hero-overlay {
-				min-width: 100vw;
-				min-height: 100vh;
 				background-color: rgba(0, 0, 0, 0.5);
-				top: 0;
-				left: 0;
 				position: absolute;
 				z-index: 0;
+				inset: 0;
+				pointer-events: none;
 			}
 
 			#greeting {
@@ -56,25 +69,133 @@ const hero_url = `url(${hero.src})`
 				z-index: 1000;
 				position: relative;
 			}
+
+			#about {
+				background-color: var(--bg-color);
+			}
+
+			.about-banner {
+				position: absolute;
+				top: -25px;
+				left: 0;
+				width: 100%;
+				height: calc(100% + 50px);
+				object-fit: cover;
+				transform: translateY(var(--shift, 0px));
+			}
+
+			.banner-frame {
+				position: relative;
+				width: 120px;
+				height: 380px;
+				overflow: hidden;
+				clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+				flex-shrink: 0;
+			}
+
+			.banner-frame::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				background: linear-gradient(to bottom, rgba(16, 17, 22, 0.15), rgba(16, 17, 22, 0.3) 65%, var(--bg-color));
+			}
+
+			.right-banner {
+				clip-path: polygon(0 0, 85% 0, 100% 100%, 15% 100%);
+			}
 		</style>
 	</head>
 	<body>
-		<section id="hero" class="grid-rows-6 grid h-screen">
+		<section id="hero" class="relative grid-rows-6 grid h-screen">
 			<div id="hero-overlay"></div>
 
 			<div id="greeting" class="flex justify-center gap-4 items-center row-start-2">
-				<img src="https://avatars.githubusercontent.com/u/63555728?v=4" class="rounded-full w-24 h-24 object-cover">
-				<h1 class="source-code-pro-normal text-white text-2xl">Hi! <br> I'm immaturegoat/augusta!</h1>
+				<img src="https://avatars.githubusercontent.com/u/63555728?v=4" class="rounded-full w-24 h-24 object-cover" alt="my pfp">
+				<h1 class="source-code-pro-normal text-body-text text-2xl">Hi! <br> I'm immaturegoat/augusta!</h1>
 			</div>
 
 			<div id="scroll-down" class="flex flex-col justify-center gap-4 items-center row-start-5">
-				<p class="source-code-pro-normal text-white">Scroll Down</p>
-				<Icon name="lucide:chevrons-down" class="text-white" size={24}/>
+				<p class='source-code-pro-normal text-body-text'>Scroll Down</p>
+				<Icon name="lucide:chevrons-down" class="text-body-text" size={24}/>
 			</div>
 		</section>
 
-		<section id="about-me">
+		<section id="about" class="flex justify-center items-center flex-col pb-8">
+			<h1 class="text-2xl text-body-text source-code-pro-heavy py-5">About Me</h1>
 
+			<div id="about-content" class="flex items-center gap-4">
+				<div class="flex gap-3">
+					<div class="banner-frame">
+						<Image src={bocchi_banner} alt="bocchi banner" class="about-banner" data-speed="0.06"/>
+					</div>
+					<div class="banner-frame mt-6">
+						<Image src={kita_banner} alt="kita banner" class="about-banner"/>
+					</div>
+				</div>
+
+				<div id="about-text" class="px-6 max-w-xl">
+					<h2 class="text-xl text-body-text source-code-pro-normal">I'm <span class="text-highlight">immaturegoat</span>/<span class="text-highlight">augusta</span>, a high school software dev. </h2>
+					<br>
+					<p class="text-body-text source-code-pro-normal">Well, I mean software dev is a bit of a stretch. Not that I ask AI to build stuff (I'm not THAT lazy), but more so that I mostly build useless stuff. Maybe I'll build some more useful things in the future. I love coding in Rust and I hate Javascript. I'm also very into competitive programming, and I love discussing programming with others! I'm open to any sort of communication. You can find my contact info down below.</p>
+					<br>
+					<p class="text-body-text source-code-pro-normal">As you can probably tell, I love anime. I'm a sucker for a good story. I also love playing video games, especially RPGs and strategy games (glory to mankind, glory to Limbus Company!)</p>
+				</div>
+				<div class="flex gap-3">
+					<div class="banner-frame right-banner">
+						<Image src={nijika_banner} alt="nijika banner" class="about-banner" data-speed="0.08"/>
+					</div>
+					<div class="banner-frame right-banner mt-6">					
+						<Image src={ryo_banner} alt="ryo banner" class="about-banner" data-speed="0.12"/>
+					</div>
+				</div>
+			</div>
 		</section>
+
+		<script>
+			const about = document.querySelector("#about");
+			const about_banner = document.querySelectorAll<HTMLElement>('.about-banner');
+			const reduced_motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+			let scheduled = false;
+
+			function update_parallax() {
+				scheduled = false;
+
+				if (!about) {
+					return;
+				}
+
+				const rect = about.getBoundingClientRect();
+				const center = rect.top + rect.height / 2;
+				const distance = window.innerHeight / 2 - center;
+
+				about_banner.forEach(about_banner => {
+					const speed = Number(about_banner.dataset.speed ?? 0.1);
+
+					let shift = 0;
+					if (!reduced_motion.matches) {
+						shift = Math.max(-25, Math.min(25, distance * speed));
+					}
+
+					about_banner.style.setProperty('--shift', `${shift}px`);
+				});
+			}
+
+			function schedule_update() {
+				if (scheduled) {
+					return;
+				}
+
+				scheduled = true;
+				requestAnimationFrame(update_parallax);
+			}
+
+			window.addEventListener('scroll', schedule_update, {passive: true});
+			window.addEventListener('resize', schedule_update);
+			reduced_motion.addEventListener('change', schedule_update);
+
+			update_parallax();
+		</script>
 	</body>
 </html>

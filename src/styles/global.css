@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@theme {
+    --color-highlight: #88B8FF;
+    --color-body-text: #F1F1F5;
+}

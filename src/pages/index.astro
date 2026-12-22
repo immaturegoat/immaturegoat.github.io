@@ -46,18 +46,34 @@ const hero_url = `url(${hero.src})`
 			}
 
 			#hero {
+				isolation: isolate;
+			}
+
+			#hero-background {
+				position: absolute;
+				inset: -15% 0;
 				background-image: var(--hero_url);
 				background-size: cover;
 				background-position: center;
-				min-height: 100vh;
+				transform: translateY(var(--hero-shift, 0px));
+				will-change: transform;
+				z-index: -2;
+				pointer-events: none;
 			}
 
 			#hero-overlay {
 				background-color: rgba(0, 0, 0, 0.5);
 				position: absolute;
-				z-index: 0;
+				z-index: -1;
 				inset: 0;
 				pointer-events: none;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				#hero-background {
+					transform: none;
+					will-change: auto;
+				}
 			}
 
 			#greeting {
@@ -107,7 +123,8 @@ const hero_url = `url(${hero.src})`
 		</style>
 	</head>
 	<body>
-		<section id="hero" class="relative grid-rows-6 grid h-screen">
+		<section id="hero" class="relative grid-rows-6 grid h-screen overflow-hidden">
+			<div id="hero-background" aria-hidden="true"></div>
 			<div id="hero-overlay"></div>
 
 			<div id="greeting" class="flex justify-center gap-4 items-center row-start-2">
@@ -153,9 +170,38 @@ const hero_url = `url(${hero.src})`
 		</section>
 
 		<script>
+			const reduced_motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+			// hero bg parallax
+			const hero = document.querySelector<HTMLElement>('#hero');
+			const hero_background = document.querySelector<HTMLElement>('#hero-background');
+			const hero_scroll_speed = 0.2;
+
+			function hero_parallax() {
+				if (!hero || !hero_background) {
+					return;
+				}
+
+				const rect = hero.getBoundingClientRect();
+
+				if (rect.bottom < 0 || reduced_motion.matches) {
+					return;
+				}
+
+				const scroll = Math.max(0, -rect.top);
+				const shift = Math.min(scroll * hero_scroll_speed, rect.height * 0.15);
+
+				hero_background.style.setProperty('--hero-shift', `${shift}px`);
+			}
+
+			window.addEventListener('scroll', hero_parallax, {passive: true});
+			window.addEventListener('resize', hero_parallax);
+
+			hero_parallax();
+
+			// about me banner parallax
 			const about = document.querySelector("#about");
 			const about_banner = document.querySelectorAll<HTMLElement>('.about-banner');
-			const reduced_motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 			let scheduled = false;
 
